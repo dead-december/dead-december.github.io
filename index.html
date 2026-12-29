@@ -18,9 +18,10 @@
 html,body{height:100%}
 body{background:#0a0f0b;color:#fafaf5;font:18px/1.5 "Segoe UI","Leelawadee UI","Noto Sans Thai",system-ui,-apple-system,Roboto,sans-serif}
 main{position:relative;min-height:100%;min-height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:32px clamp(24px,4vw,72px) clamp(24px,5vh,56px);overflow:hidden}
-.view,.view img{position:absolute;inset:0;width:100%;height:100%}
-.view img{object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .7s}
-.view img.on{opacity:1}
+.view,.view div,.view img,.view video{position:absolute;inset:0;width:100%;height:100%}
+.view div{opacity:0;transition:opacity .7s}
+.view div.on{opacity:1}
+.view img,.view video{object-fit:cover;object-position:50% 20%}
 .view::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,9,.82) 0,rgba(8,12,9,.45) 28%,transparent 55%),linear-gradient(285deg,rgba(8,12,9,.6) 0,rgba(8,12,9,.25) 24%,transparent 40%)}
 .about,.pick{position:relative;z-index:1}
 .about{flex:0 1 400px}
@@ -55,6 +56,7 @@ dialog img{width:100%;height:100%;object-fit:contain}
 .bar button{padding:8px 16px;background:#1c251f;border-radius:4px}
 .bar button:hover{background:#2f3b33}
 .by{margin-top:18px;font-size:15px;color:#b9c1b4}
+.note{margin-top:4px;font-size:15px;color:#b9c1b4}
 .pick{flex:0 1 640px}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
@@ -71,7 +73,7 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 @media (max-width:1000px),(max-aspect-ratio:1/1){
   main{display:block;padding:0 20px 40px}
   .view{position:relative;inset:auto;width:auto;height:min(46svh,100vw);margin:0 -20px}
-  .view img{object-position:52% 10%}
+  .view img,.view video{object-position:52% 10%}
   .view::after{background:linear-gradient(to top,#0a0f0b 0,transparent 22%)}
   .pick{margin:-6px auto 0;max-width:640px}
   .about{max-width:640px;margin:28px auto 0}
@@ -81,13 +83,13 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 }
 @media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.bar{flex-wrap:wrap}.bar p{flex:1 0 100%}.bar button{flex:1}}
 @media (max-width:560px){.maps span{padding:6px 7px 7px;font-size:13px}.sky button{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.view img{transition:none}}
+@media (prefers-reduced-motion:reduce){.view div{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="th" lang="th" aria-pressed="false">ไทย</button></div>
-  <div class="view"><img class="on" src="flood-rain.webp" alt="A survivor and six zombies on a street in the flooded town, in the rain"></div>
+  <div class="view"><div class="on"><img src="flood-rain.webp" alt="A survivor and six zombies on a street in the flooded town, in the rain"></div></div>
   <div class="pick">
     <div class="sky" role="group" aria-label="Weather and time">
       <button data-sky="clear" aria-pressed="false" data-th="ฟ้าใส">Clear</button>
@@ -109,11 +111,12 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
     <p class="pc" data-th="เล่นได้เฉพาะบน PC และจะลง Steam ในอนาคต">Playable on PC only. Coming to Steam in the future.</p>
     <a class="more" href="#play" data-th="ดูภาพในเกม">See the game</a>
     <p class="by" data-th="เกมโดย Nuttawut Kanthima">A game by Nuttawut Kanthima</p>
+    <p class="note" data-th="ภาพ กราฟิก และโมเดลในเกมอาจมีการเปลี่ยนแปลง">Graphics and models may still change.</p>
   </div>
 </main>
 <section class="shots" id="play">
   <h2 data-th="ทำอะไรได้บ้างในเกม">What you can do</h2>
-  <p class="lead" data-th="ภาพทั้งหมดถ่ายจากในเกม กดที่ภาพเพื่อดูขนาดใหญ่">All pictures are taken in the game. Click one to see it large.</p>
+  <p class="lead" data-th="ภาพทั้งหมดถ่ายจากในเกม กดที่ภาพเพื่อดูขนาดใหญ่ กราฟิกและโมเดลอาจมีการเปลี่ยนแปลง">All pictures are taken in the game. Click one to see it large. Graphics and models may still change.</p>
   <div class="grid">
       <figure><button data-shot="damage"><img src="shots/damage-small.webp" srcset="shots/damage-small.webp 720w, shots/damage.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Every blow counts" data-alt="ทุกการโจมตีมีน้ำหนัก"></button><figcaption><h3 data-th="ทุกการโจมตีมีน้ำหนัก">Every blow counts</h3><p data-th="ชาร์จแล้วปล่อยให้ถูกจังหวะ ถ้าพอดีเป๊ะอาจฟาดโดนศัตรูรอบตัวทั้งหมด">Charge a strike and let go at the right moment. A perfect one can hit everybody around you.</p></figcaption></figure>
       <figure><button data-shot="stealth"><img src="shots/stealth-small.webp" srcset="shots/stealth-small.webp 720w, shots/stealth.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Stealth kill" data-alt="ฆ่าเงียบ"></button><figcaption><h3 data-th="ฆ่าเงียบ">Stealth kill</h3><p data-th="ย่อตัว เข้าข้างหลัง แล้วเล็งที่หัว แทงครั้งเดียวจบ แทบไม่มีเสียง">Crouch, come from behind and aim for the head. One stab, hardly a sound.</p></figcaption></figure>
@@ -143,22 +146,31 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
       <figure><button data-shot="chase"><img src="shots/chase-small.webp" srcset="shots/chase-small.webp 720w, shots/chase.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Do not stop" data-alt="ห้ามหยุด"></button><figcaption><h3 data-th="ห้ามหยุด">Do not stop</h3><p data-th="ถอย ยิง แล้วถอยอีก">Step back, shoot, step back.</p></figcaption></figure>
   </div>
 </section>
-<footer><strong data-th="เล่นได้เฉพาะบน PC">Playable on PC only</strong><p data-th="จะลง Steam ในอนาคต">Coming to Steam in the future.</p><p class="by" data-th="เกมโดย Nuttawut Kanthima">A game by Nuttawut Kanthima</p></footer>
+<footer><strong data-th="เล่นได้เฉพาะบน PC">Playable on PC only</strong><p data-th="จะลง Steam ในอนาคต">Coming to Steam in the future.</p><p class="by" data-th="เกมโดย Nuttawut Kanthima">A game by Nuttawut Kanthima</p><p class="note" data-th="ภาพ กราฟิก และโมเดลในเกมอาจมีการเปลี่ยนแปลง">Graphics and models may still change.</p></footer>
 <dialog aria-label="Picture"><img alt=""><div class="bar"><p></p><button data-go="-1" data-th="ก่อนหน้า">Previous</button><button data-go="1" data-th="ถัดไป">Next</button><button data-go="0" data-th="ปิด">Close</button></div></dialog>
 <script>
-// One street of the game in four maps and four skies. The page changes by itself until something is picked
+// One street of the game in four maps and four skies. The weather moves in a loop of six seconds, the figures stand still.
+// Under every loop lies its first picture: it is there at once, and stays when a loop cannot be played or motion is not wanted. The page changes by itself until something is picked
 const view = document.querySelector(".view"), all = [...document.querySelectorAll(".pick button")], at = { map: "flood", sky: "rain" }, seen = { "flood-rain": view.firstElementChild };
 const tour = [["worn", "clear"], ["cold", "mist"], ["forest", "night"], ["flood", "clear"], ["worn", "rain"], ["cold", "night"], ["forest", "mist"], ["flood", "rain"]];
-const get = (n) => (seen[n] = seen[n] || Object.assign(new Image(), { src: n + ".webp" }));
-let lang = "en"; let want = "flood-rain", turn = 0, timer = 0;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, moves = !calm && !(navigator.connection && navigator.connection.saveData);
+let lang = "en", want = "flood-rain", turn = 0, timer = 0, near = true;
+function get(n) { if (!seen[n]) { seen[n] = document.createElement("div"); seen[n].append(Object.assign(new Image(), { src: n + ".webp" })); } return seen[n]; }
+// the loop of the picture on the screen runs, the others wait. Nothing runs while the top of the page is out of sight
+function play() {
+  if (!moves) return; for (const [n, o] of Object.entries(seen)) { const v = o.querySelector("video"); if (v && (n !== want || !near)) v.pause(); } if (!near) return;
+  const o = get(want); let v = o.querySelector("video"); if (!v) { v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, preload: "auto" }); v.setAttribute("aria-hidden", "true"); for (const [f, t] of [["", 'video/mp4; codecs="av01.0.08M.08"'], ["-h264", "video/mp4"]]) v.append(Object.assign(document.createElement("source"), { src: `loops/${want}${f}.mp4`, type: t })); o.append(v); }
+  v.play().catch(() => {});
+}
 async function show(map, sky) {
   Object.assign(at, { map, sky }); const n = (want = `${map}-${sky}`), name = document.querySelector(`[data-map=${map}] span`).textContent;
   for (const b of all) b.setAttribute("aria-pressed", String(b.dataset.map ? b.dataset.map === map : b.dataset.sky === sky));
-  const i = get(n); try { await i.decode(); } catch { return; } if (n !== want) return;
-  i.alt = `${lang === "th" ? "ผู้รอดชีวิตกับซอมบี้บนถนน" : "A survivor and zombies on a street"}: ${name}, ${document.querySelector(`[data-sky=${sky}]`).textContent}`; if (i.parentNode !== view) view.append(i); i.offsetWidth; for (const o of view.children) o.classList.toggle("on", o === i);
+  const o = get(n), i = o.firstElementChild; try { await i.decode(); } catch { return; } if (n !== want) return;
+  i.alt = `${lang === "th" ? "ผู้รอดชีวิตกับซอมบี้บนถนน" : "A survivor and zombies on a street"}: ${name}, ${document.querySelector(`[data-sky=${sky}]`).textContent}`; if (o.parentNode !== view) view.append(o); o.offsetWidth; for (const q of view.children) q.classList.toggle("on", q === o); play();
 }
 for (const b of all) b.onclick = () => { clearInterval(timer); show(b.dataset.map || at.map, b.dataset.sky || at.sky); };
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) timer = setInterval(() => { if (!document.hidden) show(...tour[turn++ % tour.length]); }, 5000);
+if (!calm) timer = setInterval(() => { if (!document.hidden && near) show(...tour[turn++ % tour.length]); }, 9000);
+new IntersectionObserver((l) => { near = l[l.length - 1].isIntersecting; play(); }, { rootMargin: "-2px" }).observe(view);
 // two languages: English stands in the page, Thai beside it in data-th. The choice is kept, the first visit goes by the browser
 const words = [...document.querySelectorAll("[data-th]")].map((e) => [e, e.textContent, e.dataset.th]), alts = [...document.querySelectorAll("[data-alt]")].map((e) => [e, e.alt, e.dataset.alt]), th = () => lang === "th";
 function speak(l) { lang = l === "th" ? "th" : "en"; document.documentElement.lang = lang; for (const [e, a, b] of words) e.textContent = th() ? b : a; for (const [e, a, b] of alts) e.alt = th() ? b : a; for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); if (box.open) large(now); }
