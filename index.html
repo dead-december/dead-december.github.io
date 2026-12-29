@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dead December</title>
-<meta name="description" content="Open world zombie survival, alone or with friends. A demo you play in your browser is coming soon.">
+<meta name="description" content="Open world zombie survival, alone or with friends. PC only. Coming to Steam in the future.">
 <meta name="theme-color" content="#0a0f0b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dead December">
-<meta property="og:description" content="Open world zombie survival, alone or with friends. Browser demo coming soon.">
+<meta property="og:description" content="Open world zombie survival, alone or with friends. PC only. Coming to Steam in the future.">
 <meta property="og:url" content="https://dead-december.github.io/">
 <meta property="og:image" content="https://dead-december.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:#0a0f0b;color:#fafaf5;font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{background:#0a0f0b;color:#fafaf5;font:18px/1.5 "Segoe UI","Leelawadee UI","Noto Sans Thai",system-ui,-apple-system,Roboto,sans-serif}
 main{position:relative;min-height:100%;min-height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:32px clamp(24px,4vw,72px) clamp(24px,5vh,56px);overflow:hidden}
 .view,.view img{position:absolute;inset:0;width:100%;height:100%}
 .view img{object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .7s}
@@ -27,6 +27,33 @@ main{position:relative;min-height:100%;min-height:100svh;display:flex;align-item
 h1 img{display:block;width:100%;height:auto}
 .soon{margin-top:22px;font-size:26px;font-weight:700;line-height:1.2}
 .what{margin-top:8px;color:#dde1d7;text-wrap:pretty}
+.pc{margin-top:14px;font-weight:600}
+.more{display:inline-block;margin-top:18px;padding:9px 20px;background:#b9252b;color:#fff;font-weight:600;text-decoration:none;border-radius:4px}
+.more:hover{background:#d0343a}
+.more:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
+.lang{position:absolute;z-index:2;top:20px;right:clamp(20px,4vw,72px);display:flex;gap:4px;padding:4px;background:rgba(10,15,11,.78);border-radius:6px}
+.lang button{padding:6px 14px;font-size:16px;background:none;border-radius:4px}
+.lang button:hover{background:#2a352d}
+.lang button[aria-pressed=true]{background:#b9252b}
+.shots{max-width:1480px;margin:0 auto;padding:clamp(48px,8vh,88px) clamp(20px,3vw,48px) 0}
+.shots h2{font-size:clamp(28px,3.4vw,42px);line-height:1.2;text-wrap:balance}
+.lead{margin:8px 0 28px;color:#c5ccc0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(18px,2vw,30px)}
+figure button{display:block;width:100%;padding:0;background:#141b16;border-radius:4px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 2px transparent}
+figure button:hover{box-shadow:0 0 0 2px #8d978a}
+figure img{display:block;width:100%;height:auto}
+h3{margin-top:12px;font-size:21px;line-height:1.3}
+figcaption p{margin-top:2px;color:#c5ccc0;text-wrap:pretty}
+footer{max-width:1480px;margin:0 auto;padding:clamp(56px,9vh,96px) clamp(20px,3vw,48px) 56px}
+footer strong{display:block;font-size:26px;line-height:1.3}
+footer p{margin-top:6px;color:#c5ccc0}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:rgba(5,8,6,.96);color:inherit}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px 14px}
+.bar p{flex:1;min-width:0}
+.bar button{padding:8px 16px;background:#1c251f;border-radius:4px}
+.bar button:hover{background:#2f3b33}
 .by{margin-top:18px;font-size:15px;color:#b9c1b4}
 .pick{flex:0 1 640px}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
@@ -36,7 +63,7 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 .sky button:hover{background:#2a352d}
 .sky button[aria-pressed=true]{background:#b9252b}
 .maps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.maps button{padding:0;background:rgba(10,15,11,.85);border-radius:4px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px transparent}
+.maps button{display:flex;flex-direction:column;padding:0;background:rgba(10,15,11,.85);border-radius:4px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px transparent}
 .maps button:hover{box-shadow:0 0 0 2px #8d978a}
 .maps button[aria-pressed=true]{box-shadow:0 0 0 3px #b9252b}
 .maps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 20%}
@@ -52,48 +79,96 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
   .sky button{flex:1;padding:9px 4px;background:#1c251f}
   .maps{gap:8px}
 }
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.bar{flex-wrap:wrap}.bar p{flex:1 0 100%}.bar button{flex:1}}
 @media (max-width:560px){.maps span{padding:6px 7px 7px;font-size:13px}.sky button{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.view img{transition:none}}
 </style>
 </head>
 <body>
 <main>
+  <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="th" lang="th" aria-pressed="false">ไทย</button></div>
   <div class="view"><img class="on" src="flood-rain.webp" alt="A survivor and six zombies on a street in the flooded town, in the rain"></div>
   <div class="pick">
     <div class="sky" role="group" aria-label="Weather and time">
-      <button data-sky="clear" aria-pressed="false">Clear</button>
-      <button data-sky="rain" aria-pressed="true">Rain</button>
-      <button data-sky="mist" aria-pressed="false">Cold mist</button>
-      <button data-sky="night" aria-pressed="false">Night</button>
+      <button data-sky="clear" aria-pressed="false" data-th="ฟ้าใส">Clear</button>
+      <button data-sky="rain" aria-pressed="true" data-th="ฝน">Rain</button>
+      <button data-sky="mist" aria-pressed="false" data-th="หมอกหนาว">Cold mist</button>
+      <button data-sky="night" aria-pressed="false" data-th="กลางคืน">Night</button>
     </div>
     <div class="maps" role="group" aria-label="Map">
-      <button data-map="worn" aria-pressed="false"><img src="worn-small.webp" alt=""><span>Worn down</span></button>
-      <button data-map="forest" aria-pressed="false"><img src="forest-small.webp" alt=""><span>Damp forest</span></button>
-      <button data-map="cold" aria-pressed="false"><img src="cold-small.webp" alt=""><span>Bleak and cold</span></button>
-      <button data-map="flood" aria-pressed="true"><img src="flood-small.webp" alt=""><span>Flooded town</span></button>
+      <button data-map="worn" aria-pressed="false"><img src="worn-small.webp" alt=""><span data-th="เมืองทรุดโทรม">Worn down</span></button>
+      <button data-map="forest" aria-pressed="false"><img src="forest-small.webp" alt=""><span data-th="ป่าชื้น">Damp forest</span></button>
+      <button data-map="cold" aria-pressed="false"><img src="cold-small.webp" alt=""><span data-th="เมืองหนาวร้าง">Bleak and cold</span></button>
+      <button data-map="flood" aria-pressed="true"><img src="flood-small.webp" alt=""><span data-th="เมืองน้ำท่วม">Flooded town</span></button>
     </div>
   </div>
   <div class="about">
     <h1><img src="logo.svg" alt="Dead December"></h1>
-    <p class="soon">Demo coming soon</p>
-    <p class="what">Open world zombie survival, alone or with friends. The demo will run right here in your browser, on a computer.</p>
-    <p class="by">A game by Nuttawut Kanthima</p>
+    <p class="soon" data-th="เดโมกำลังจะมา">Demo coming soon</p>
+    <p class="what" data-th="เกมเอาชีวิตรอดจากซอมบี้ในโลกเปิด เล่นคนเดียวหรือกับเพื่อนก็ได้">Open world zombie survival, alone or with friends.</p>
+    <p class="pc" data-th="เล่นได้เฉพาะบน PC และจะลง Steam ในอนาคต">Playable on PC only. Coming to Steam in the future.</p>
+    <a class="more" href="#play" data-th="ดูภาพในเกม">See the game</a>
+    <p class="by" data-th="เกมโดย Nuttawut Kanthima">A game by Nuttawut Kanthima</p>
   </div>
 </main>
+<section class="shots" id="play">
+  <h2 data-th="ทำอะไรได้บ้างในเกม">What you can do</h2>
+  <p class="lead" data-th="ภาพทั้งหมดถ่ายจากในเกม กดที่ภาพเพื่อดูขนาดใหญ่">All pictures are taken in the game. Click one to see it large.</p>
+  <div class="grid">
+      <figure><button data-shot="damage"><img src="shots/damage-small.webp" srcset="shots/damage-small.webp 720w, shots/damage.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Every blow counts" data-alt="ทุกการโจมตีมีน้ำหนัก"></button><figcaption><h3 data-th="ทุกการโจมตีมีน้ำหนัก">Every blow counts</h3><p data-th="ชาร์จแล้วปล่อยให้ถูกจังหวะ ถ้าพอดีเป๊ะอาจฟาดโดนศัตรูรอบตัวทั้งหมด">Charge a strike and let go at the right moment. A perfect one can hit everybody around you.</p></figcaption></figure>
+      <figure><button data-shot="stealth"><img src="shots/stealth-small.webp" srcset="shots/stealth-small.webp 720w, shots/stealth.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Stealth kill" data-alt="ฆ่าเงียบ"></button><figcaption><h3 data-th="ฆ่าเงียบ">Stealth kill</h3><p data-th="ย่อตัว เข้าข้างหลัง แล้วเล็งที่หัว แทงครั้งเดียวจบ แทบไม่มีเสียง">Crouch, come from behind and aim for the head. One stab, hardly a sound.</p></figcaption></figure>
+      <figure><button data-shot="build"><img src="shots/build-small.webp" srcset="shots/build-small.webp 720w, shots/build.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Build your base" data-alt="สร้างฐาน"></button><figcaption><h3 data-th="สร้างฐาน">Build your base</h3><p data-th="พื้น ผนัง หน้าต่าง ประตู บันได และหลังคา ใช้ได้ทั้งไม้ คอนกรีต และกระจก">Floors, walls, windows, doors, stairs and roofs, out of wood, concrete or glass.</p></figcaption></figure>
+      <figure><button data-shot="chop"><img src="shots/chop-small.webp" srcset="shots/chop-small.webp 720w, shots/chop.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Fell trees for wood" data-alt="ตัดต้นไม้เอาไม้"></button><figcaption><h3 data-th="ตัดต้นไม้เอาไม้">Fell trees for wood</h3><p data-th="ต้นไม้จะล้มไปทางตรงข้ามกับขวาน ซอมบี้ที่ยืนอยู่ข้างใต้โดนทับด้วย">The tree falls away from your axe and crushes whatever dead thing stands under it.</p></figcaption></figure>
+      <figure><button data-shot="companions"><img src="shots/companions-small.webp" srcset="shots/companions-small.webp 720w, shots/companions.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Companions" data-alt="เพื่อนร่วมทาง NPC"></button><figcaption><h3 data-th="เพื่อนร่วมทาง NPC">Companions</h3><p data-th="เดินตาม ช่วยสู้ และคอยบอกว่าเห็นอะไรอยู่ข้างหน้า">They follow you, fight beside you and tell you what they see.</p></figcaption></figure>
+      <figure><button data-shot="animals"><img src="shots/animals-small.webp" srcset="shots/animals-small.webp 720w, shots/animals.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Animals on your side" data-alt="สัตว์ในทีม"></button><figcaption><h3 data-th="สัตว์ในทีม">Animals on your side</h3><p data-th="จับหมา หมูป่า และหมีซอมบี้มาเลี้ยง แล้วพวกมันจะสู้เพื่อคุณ">Tame zombie dogs, boars and bears, and they fight for you.</p></figcaption></figure>
+      <figure><button data-shot="gather"><img src="shots/gather-small.webp" srcset="shots/gather-small.webp 720w, shots/gather.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Gather what the land gives" data-alt="เก็บของและหาอาหาร"></button><figcaption><h3 data-th="เก็บของและหาอาหาร">Gather what the land gives</h3><p data-th="กล้วย มะม่วง มะพร้าวไว้กิน ไม้และกิ่งไม้ไว้คราฟต์">Bananas, mangoes and coconuts to eat, wood and twigs to craft with.</p></figcaption></figure>
+      <figure><button data-shot="map"><img src="shots/map-small.webp" srcset="shots/map-small.webp 720w, shots/map.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="36 sectors, drawn at random" data-alt="แผนที่ 36 sector แบบสุ่ม"></button><figcaption><h3 data-th="แผนที่ 36 sector แบบสุ่ม">36 sectors, drawn at random</h3><p data-th="โลกใหม่เลือกได้ใหญ่สุด 36 sector สุ่มถนนและกำแพงใหม่ทุกครั้ง นี่คือหนึ่งในนั้น">A new world can have up to 36 sectors, with new streets and walls every time. This is one of them.</p></figcaption></figure>
+      <figure><button data-shot="fishing"><img src="shots/fishing-small.webp" srcset="shots/fishing-small.webp 720w, shots/fishing.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Fishing" data-alt="ตกปลา"></button><figcaption><h3 data-th="ตกปลา">Fishing</h3><p data-th="หาไส้เดือน เหวี่ยงเบ็ด แล้วดึงให้ถูกจังหวะ">Dig up worms, cast your line and pull at the right moment.</p></figcaption></figure>
+      <figure><button data-shot="bag"><img src="shots/bag-small.webp" srcset="shots/bag-small.webp 720w, shots/bag.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Pack your bag well" data-alt="จัดกระเป๋าให้ดี"></button><figcaption><h3 data-th="จัดกระเป๋าให้ดี">Pack your bag well</h3><p data-th="ของทุกชิ้นมีขนาดและน้ำหนัก แบกหนักเกินไปจะวิ่งไม่ได้">Everything has a size and a weight. Too heavy, and you cannot run.</p></figcaption></figure>
+  </div>
+</section>
+<section class="shots">
+  <h2 data-th="วันที่เลวร้ายในเดือนธันวาคม">Bad days in December</h2>
+  <p class="lead" data-th="สถานการณ์ที่คุณอาจต้องเจอ จัดฉากขึ้นเพื่อถ่ายภาพด้วยระบบจริงของเกม">Situations you may get into, staged for the camera with the real game.</p>
+  <div class="grid">
+      <figure><button data-shot="horde"><img src="shots/horde-small.webp" srcset="shots/horde-small.webp 720w, shots/horde.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Eyes in the dark" data-alt="ดวงตาในความมืด"></button><figcaption><h3 data-th="ดวงตาในความมืด">Eyes in the dark</h3><p data-th="ตอนกลางคืน ไฟฉายส่องเห็นแค่บางตัวเท่านั้น">At night your light shows only a few of them.</p></figcaption></figure>
+      <figure><button data-shot="defend"><img src="shots/defend-small.webp" srcset="shots/defend-small.webp 720w, shots/defend.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="They found the base" data-alt="พวกมันเจอฐานแล้ว"></button><figcaption><h3 data-th="พวกมันเจอฐานแล้ว">They found the base</h3><p data-th="ยิงสกัดหน้าประตู ให้หมาเข้าไปกัด">Shots at the door, a dog at their legs.</p></figcaption></figure>
+      <figure><button data-shot="rain"><img src="shots/rain-small.webp" srcset="shots/rain-small.webp 720w, shots/rain.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Back to back in the rain" data-alt="หลังชนหลังกลางสายฝน"></button><figcaption><h3 data-th="หลังชนหลังกลางสายฝน">Back to back in the rain</h3><p data-th="พวกมันห้า พวกเราสาม">Five of them, three of you.</p></figcaption></figure>
+      <figure><button data-shot="mist"><img src="shots/mist-small.webp" srcset="shots/mist-small.webp 720w, shots/mist.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Cold mist" data-alt="หมอกหนาว"></button><figcaption><h3 data-th="หมอกหนาว">Cold mist</h3><p data-th="พวกมันยังไม่รู้ตัว ลูกดอกดอกเดียวต้องจบ">They have not noticed you. One bolt has to do.</p></figcaption></figure>
+      <figure><button data-shot="wade"><img src="shots/wade-small.webp" srcset="shots/wade-small.webp 720w, shots/wade.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Up to the waist" data-alt="น้ำท่วมถึงเอว"></button><figcaption><h3 data-th="น้ำท่วมถึงเอว">Up to the waist</h3><p data-th="น้ำทำให้คุณช้าลง พวกมันก็ช้าเหมือนกัน">Water slows you down. It slows them down too.</p></figcaption></figure>
+      <figure><button data-shot="croc"><img src="shots/croc-small.webp" srcset="shots/croc-small.webp 720w, shots/croc.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Something is under the water" data-alt="มีบางอย่างอยู่ใต้น้ำ"></button><figcaption><h3 data-th="มีบางอย่างอยู่ใต้น้ำ">Something is under the water</h3><p data-th="คลื่นน้ำคือคำเตือนเดียวที่ได้">The ripples were the only warning.</p></figcaption></figure>
+      <figure><button data-shot="bridge"><img src="shots/bridge-small.webp" srcset="shots/bridge-small.webp 720w, shots/bridge.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Over the bridge" data-alt="ข้ามสะพาน"></button><figcaption><h3 data-th="ข้ามสะพาน">Over the bridge</h3><p data-th="sector ถัดไปอยู่อีกฝั่งของเหว">The next sector is on the other side of the chasm.</p></figcaption></figure>
+      <figure><button data-shot="grab"><img src="shots/grab-small.webp" srcset="shots/grab-small.webp 720w, shots/grab.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Too close" data-alt="ใกล้เกินไป"></button><figcaption><h3 data-th="ใกล้เกินไป">Too close</h3><p data-th="ตัวหนึ่งจับคุณไว้แล้ว อีกตัวก็มาถึงพอดี">One has got hold of you, and the next is already there.</p></figcaption></figure>
+      <figure><button data-shot="home"><img src="shots/home-small.webp" srcset="shots/home-small.webp 720w, shots/home.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Home, for now" data-alt="บ้าน อย่างน้อยก็ตอนนี้"></button><figcaption><h3 data-th="บ้าน อย่างน้อยก็ตอนนี้">Home, for now</h3><p data-th="มีที่นอน มีโต๊ะช่าง และทุกคนยังรอดอยู่">A bed, a workbench and everybody still alive.</p></figcaption></figure>
+      <figure><button data-shot="chase"><img src="shots/chase-small.webp" srcset="shots/chase-small.webp 720w, shots/chase.webp 1920w" sizes="(max-width:760px) 94vw, (max-width:1480px) 47vw, 690px" width="1920" height="1080" loading="lazy" alt="Do not stop" data-alt="ห้ามหยุด"></button><figcaption><h3 data-th="ห้ามหยุด">Do not stop</h3><p data-th="ถอย ยิง แล้วถอยอีก">Step back, shoot, step back.</p></figcaption></figure>
+  </div>
+</section>
+<footer><strong data-th="เล่นได้เฉพาะบน PC">Playable on PC only</strong><p data-th="จะลง Steam ในอนาคต">Coming to Steam in the future.</p><p class="by" data-th="เกมโดย Nuttawut Kanthima">A game by Nuttawut Kanthima</p></footer>
+<dialog aria-label="Picture"><img alt=""><div class="bar"><p></p><button data-go="-1" data-th="ก่อนหน้า">Previous</button><button data-go="1" data-th="ถัดไป">Next</button><button data-go="0" data-th="ปิด">Close</button></div></dialog>
 <script>
 // One street of the game in four maps and four skies. The page changes by itself until something is picked
-const view = document.querySelector(".view"), all = [...document.querySelectorAll("button")], at = { map: "flood", sky: "rain" }, seen = { "flood-rain": view.firstElementChild };
-const SKY = { clear: "on a clear day", rain: "in the rain", mist: "in cold mist", night: "at night" }, tour = [["worn", "clear"], ["cold", "mist"], ["forest", "night"], ["flood", "clear"], ["worn", "rain"], ["cold", "night"], ["forest", "mist"], ["flood", "rain"]];
+const view = document.querySelector(".view"), all = [...document.querySelectorAll(".pick button")], at = { map: "flood", sky: "rain" }, seen = { "flood-rain": view.firstElementChild };
+const tour = [["worn", "clear"], ["cold", "mist"], ["forest", "night"], ["flood", "clear"], ["worn", "rain"], ["cold", "night"], ["forest", "mist"], ["flood", "rain"]];
 const get = (n) => (seen[n] = seen[n] || Object.assign(new Image(), { src: n + ".webp" }));
-let want = "flood-rain", turn = 0, timer = 0;
+let lang = "en"; let want = "flood-rain", turn = 0, timer = 0;
 async function show(map, sky) {
   Object.assign(at, { map, sky }); const n = (want = `${map}-${sky}`), name = document.querySelector(`[data-map=${map}] span`).textContent;
   for (const b of all) b.setAttribute("aria-pressed", String(b.dataset.map ? b.dataset.map === map : b.dataset.sky === sky));
   const i = get(n); try { await i.decode(); } catch { return; } if (n !== want) return;
-  i.alt = `A survivor and zombies on a street, map: ${name}, ${SKY[sky]}`; if (i.parentNode !== view) view.append(i); i.offsetWidth; for (const o of view.children) o.classList.toggle("on", o === i);
+  i.alt = `${lang === "th" ? "ผู้รอดชีวิตกับซอมบี้บนถนน" : "A survivor and zombies on a street"}: ${name}, ${document.querySelector(`[data-sky=${sky}]`).textContent}`; if (i.parentNode !== view) view.append(i); i.offsetWidth; for (const o of view.children) o.classList.toggle("on", o === i);
 }
 for (const b of all) b.onclick = () => { clearInterval(timer); show(b.dataset.map || at.map, b.dataset.sky || at.sky); };
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) timer = setInterval(() => { if (!document.hidden) show(...tour[turn++ % tour.length]); }, 5000);
+// two languages: English stands in the page, Thai beside it in data-th. The choice is kept, the first visit goes by the browser
+const words = [...document.querySelectorAll("[data-th]")].map((e) => [e, e.textContent, e.dataset.th]), alts = [...document.querySelectorAll("[data-alt]")].map((e) => [e, e.alt, e.dataset.alt]), th = () => lang === "th";
+function speak(l) { lang = l === "th" ? "th" : "en"; document.documentElement.lang = lang; for (const [e, a, b] of words) e.textContent = th() ? b : a; for (const [e, a, b] of alts) e.alt = th() ? b : a; for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); if (box.open) large(now); }
+for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => { speak(b.dataset.lang); try { localStorage.setItem("lang", lang); } catch {} };
+// a picture in large, with the arrow keys to the next one
+const box = document.querySelector("dialog"), cards = [...document.querySelectorAll("[data-shot]")]; let now = 0;
+function large(i) { now = (i + cards.length) % cards.length; const c = cards[now], f = c.parentNode, im = box.querySelector("img"); im.src = `shots/${c.dataset.shot}.webp`; im.alt = f.querySelector("h3").textContent; box.querySelector("p").textContent = `${now + 1}/${cards.length}  ${im.alt}`; if (!box.open) box.showModal(); }
+cards.forEach((c, i) => (c.onclick = () => large(i))); box.onclick = (e) => { const g = e.target.dataset.go; if (g === "0" || e.target === box || e.target.tagName === "IMG") box.close(); else if (g) large(now + +g); };
+box.onkeydown = (e) => { if (e.key === "ArrowRight") large(now + 1); if (e.key === "ArrowLeft") large(now - 1); };
+let kept = null; try { kept = localStorage.getItem("lang"); } catch {} speak(new URLSearchParams(location.search).get("lang") || kept || (navigator.language || "").slice(0, 2));
 </script>
 </body>
 </html>
