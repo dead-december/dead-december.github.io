@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead December</title>
+<meta name="description" content="Open world zombie survival, alone or with friends. A demo you play in your browser is coming soon.">
+<meta name="theme-color" content="#0a0f0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dead December">
+<meta property="og:description" content="Open world zombie survival, alone or with friends. Browser demo coming soon.">
+<meta property="og:url" content="https://dead-december.github.io/">
+<meta property="og:image" content="https://dead-december.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0a0f0b;color:#fafaf5;font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{position:relative;min-height:100%;min-height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:32px clamp(24px,4vw,72px) clamp(24px,5vh,56px);overflow:hidden}
+.view,.view img{position:absolute;inset:0;width:100%;height:100%}
+.view img{object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .7s}
+.view img.on{opacity:1}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,9,.82) 0,rgba(8,12,9,.45) 28%,transparent 55%),linear-gradient(285deg,rgba(8,12,9,.6) 0,rgba(8,12,9,.25) 24%,transparent 40%)}
+.about,.pick{position:relative;z-index:1}
+.about{flex:0 1 400px}
+h1 img{display:block;width:100%;height:auto}
+.soon{margin-top:22px;font-size:26px;font-weight:700;line-height:1.2}
+.what{margin-top:8px;color:#dde1d7;text-wrap:pretty}
+.by{margin-top:18px;font-size:15px;color:#b9c1b4}
+.pick{flex:0 1 640px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
+.sky{display:flex;gap:6px;margin-bottom:12px}
+.sky button{padding:7px 16px;font-size:16px;background:rgba(10,15,11,.78);border-radius:4px}
+.sky button:hover{background:#2a352d}
+.sky button[aria-pressed=true]{background:#b9252b}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.maps button{padding:0;background:rgba(10,15,11,.85);border-radius:4px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px transparent}
+.maps button:hover{box-shadow:0 0 0 2px #8d978a}
+.maps button[aria-pressed=true]{box-shadow:0 0 0 3px #b9252b}
+.maps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 20%}
+.maps span{display:block;padding:7px 10px 8px;font-size:15px;line-height:1.25}
+@media (max-width:1000px),(max-aspect-ratio:1/1){
+  main{display:block;padding:0 20px 40px}
+  .view{position:relative;inset:auto;width:auto;height:min(46svh,100vw);margin:0 -20px}
+  .view img{object-position:52% 10%}
+  .view::after{background:linear-gradient(to top,#0a0f0b 0,transparent 22%)}
+  .pick{margin:-6px auto 0;max-width:640px}
+  .about{max-width:640px;margin:28px auto 0}
+  h1 img{width:min(300px,78vw)}
+  .sky button{flex:1;padding:9px 4px;background:#1c251f}
+  .maps{gap:8px}
+}
+@media (max-width:560px){.maps span{padding:6px 7px 7px;font-size:13px}.sky button{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.view img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="view"><img class="on" src="flood-rain.webp" alt="A survivor and six zombies on a street in the flooded town, in the rain"></div>
+  <div class="pick">
+    <div class="sky" role="group" aria-label="Weather and time">
+      <button data-sky="clear" aria-pressed="false">Clear</button>
+      <button data-sky="rain" aria-pressed="true">Rain</button>
+      <button data-sky="mist" aria-pressed="false">Cold mist</button>
+      <button data-sky="night" aria-pressed="false">Night</button>
+    </div>
+    <div class="maps" role="group" aria-label="Map">
+      <button data-map="worn" aria-pressed="false"><img src="worn-small.webp" alt=""><span>Worn down</span></button>
+      <button data-map="forest" aria-pressed="false"><img src="forest-small.webp" alt=""><span>Damp forest</span></button>
+      <button data-map="cold" aria-pressed="false"><img src="cold-small.webp" alt=""><span>Bleak and cold</span></button>
+      <button data-map="flood" aria-pressed="true"><img src="flood-small.webp" alt=""><span>Flooded town</span></button>
+    </div>
+  </div>
+  <div class="about">
+    <h1><img src="logo.svg" alt="Dead December"></h1>
+    <p class="soon">Demo coming soon</p>
+    <p class="what">Open world zombie survival, alone or with friends. The demo will run right here in your browser, on a computer.</p>
+    <p class="by">A game by Wutsumi</p>
+  </div>
+</main>
+<script>
+// One street of the game in four maps and four skies. The page changes by itself until something is picked
+const view = document.querySelector(".view"), all = [...document.querySelectorAll("button")], at = { map: "flood", sky: "rain" }, seen = { "flood-rain": view.firstElementChild };
+const SKY = { clear: "on a clear day", rain: "in the rain", mist: "in cold mist", night: "at night" }, tour = [["worn", "clear"], ["cold", "mist"], ["forest", "night"], ["flood", "clear"], ["worn", "rain"], ["cold", "night"], ["forest", "mist"], ["flood", "rain"]];
+const get = (n) => (seen[n] = seen[n] || Object.assign(new Image(), { src: n + ".webp" }));
+let want = "flood-rain", turn = 0, timer = 0;
+async function show(map, sky) {
+  Object.assign(at, { map, sky }); const n = (want = `${map}-${sky}`), name = document.querySelector(`[data-map=${map}] span`).textContent;
+  for (const b of all) b.setAttribute("aria-pressed", String(b.dataset.map ? b.dataset.map === map : b.dataset.sky === sky));
+  const i = get(n); try { await i.decode(); } catch { return; } if (n !== want) return;
+  i.alt = `A survivor and zombies on a street, map: ${name}, ${SKY[sky]}`; if (i.parentNode !== view) view.append(i); i.offsetWidth; for (const o of view.children) o.classList.toggle("on", o === i);
+}
+for (const b of all) b.onclick = () => { clearInterval(timer); show(b.dataset.map || at.map, b.dataset.sky || at.sky); };
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) timer = setInterval(() => { if (!document.hidden) show(...tour[turn++ % tour.length]); }, 5000);
+</script>
+</body>
+</html>
