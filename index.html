@@ -33,6 +33,11 @@ h1 img{display:block;width:100%;height:auto}
 .more:hover{background:#d0343a}
 .more:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 .lang{position:absolute;z-index:2;top:20px;right:clamp(20px,4vw,72px);display:flex;gap:4px;padding:4px;background:rgba(10,15,11,.78);border-radius:6px}
+.motion{position:absolute;z-index:2;top:20px;left:clamp(20px,4vw,72px);display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 14px;font-weight:600;background:rgba(10,15,11,.82);border-radius:6px}
+.motion:hover{background:#2a352d}
+.motion svg{width:20px;height:20px;fill:currentColor}
+.motion .stop,.motion[data-on] .go{display:none}
+.motion[data-on] .stop{display:inline}
 .lang button{padding:6px 14px;font-size:16px;background:none;border-radius:4px}
 .lang button:hover{background:#2a352d}
 .lang button[aria-pressed=true]{background:#b9252b}
@@ -88,6 +93,7 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 </head>
 <body>
 <main>
+  <button class="motion" type="button"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg><svg class="stop" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg><span class="go" data-th="เล่นวิดีโอ">Play video</span><span class="stop" data-th="หยุดวิดีโอ">Pause video</span></button>
   <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="th" lang="th" aria-pressed="false">ไทย</button></div>
   <div class="view"><div class="on"><img src="flood-rain.webp" alt="A survivor and six zombies on a street in the flooded town, in the rain"></div></div>
   <div class="pick">
@@ -150,15 +156,16 @@ button:focus-visible{outline:3px solid #fafaf5;outline-offset:3px}
 <dialog aria-label="Picture"><img alt=""><div class="bar"><p></p><button data-go="-1" data-th="ก่อนหน้า">Previous</button><button data-go="1" data-th="ถัดไป">Next</button><button data-go="0" data-th="ปิด">Close</button></div></dialog>
 <script>
 // One street of the game in four maps and four skies. The weather moves in a loop of six seconds, the figures stand still.
-// Under every loop lies its first picture: it is there at once, and stays when a loop cannot be played or motion is not wanted. The page changes by itself until something is picked
+// Under every loop lies its first picture: it is there at once, and stays when a loop cannot be played.
+// The page begins paused and loads no loop before Play is pressed. While it plays it goes through the looks by itself, until something is picked
 const view = document.querySelector(".view"), all = [...document.querySelectorAll(".pick button")], at = { map: "flood", sky: "rain" }, seen = { "flood-rain": view.firstElementChild };
 const tour = [["worn", "clear"], ["cold", "mist"], ["forest", "night"], ["flood", "clear"], ["worn", "rain"], ["cold", "night"], ["forest", "mist"], ["flood", "rain"]];
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, moves = !calm && !(navigator.connection && navigator.connection.saveData);
-let lang = "en", want = "flood-rain", turn = 0, timer = 0, near = true;
+const motion = document.querySelector(".motion");
+let lang = "en", want = "flood-rain", turn = 0, timer = 0, near = true, on = false, picked = false;
 function get(n) { if (!seen[n]) { seen[n] = document.createElement("div"); seen[n].append(Object.assign(new Image(), { src: n + ".webp" })); } return seen[n]; }
 // the loop of the picture on the screen runs, the others wait. Nothing runs while the top of the page is out of sight
 function play() {
-  if (!moves) return; for (const [n, o] of Object.entries(seen)) { const v = o.querySelector("video"); if (v && (n !== want || !near)) v.pause(); } if (!near) return;
+  for (const [n, o] of Object.entries(seen)) { const v = o.querySelector("video"); if (v && (n !== want || !near || !on)) v.pause(); } if (!near || !on) return;
   const o = get(want); let v = o.querySelector("video"); if (!v) { v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, preload: "auto" }); v.setAttribute("aria-hidden", "true"); for (const [f, t] of [["", 'video/mp4; codecs="av01.0.08M.08"'], ["-h264", "video/mp4"]]) v.append(Object.assign(document.createElement("source"), { src: `loops/${want}${f}.mp4`, type: t })); o.append(v); }
   v.play().catch(() => {});
 }
@@ -168,8 +175,8 @@ async function show(map, sky) {
   const o = get(n), i = o.firstElementChild; try { await i.decode(); } catch { return; } if (n !== want) return;
   i.alt = `${lang === "th" ? "ผู้รอดชีวิตกับซอมบี้บนถนน" : "A survivor and zombies on a street"}: ${name}, ${document.querySelector(`[data-sky=${sky}]`).textContent}`; if (o.parentNode !== view) view.append(o); o.offsetWidth; for (const q of view.children) q.classList.toggle("on", q === o); play();
 }
-for (const b of all) b.onclick = () => { clearInterval(timer); show(b.dataset.map || at.map, b.dataset.sky || at.sky); };
-if (!calm) timer = setInterval(() => { if (!document.hidden && near) show(...tour[turn++ % tour.length]); }, 9000);
+for (const b of all) b.onclick = () => { picked = true; clearInterval(timer); show(b.dataset.map || at.map, b.dataset.sky || at.sky); };
+motion.onclick = () => { on = !on; motion.toggleAttribute("data-on", on); clearInterval(timer); if (on && !picked) timer = setInterval(() => { if (!document.hidden && near) show(...tour[turn++ % tour.length]); }, 9000); play(); };
 new IntersectionObserver((l) => { near = l[l.length - 1].isIntersecting; play(); }, { rootMargin: "-2px" }).observe(view);
 // two languages: English stands in the page, Thai beside it in data-th. The choice is kept, the first visit goes by the browser
 const words = [...document.querySelectorAll("[data-th]")].map((e) => [e, e.textContent, e.dataset.th]), alts = [...document.querySelectorAll("[data-alt]")].map((e) => [e, e.alt, e.dataset.alt]), th = () => lang === "th";
